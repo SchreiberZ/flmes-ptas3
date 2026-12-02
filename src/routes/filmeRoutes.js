@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import * as filmeController from '../controllers/filmeController.js'
-import { validarObjectId } from '../middlewares/validarId.js'
+import { validarObjectId } from '../middlewares/validId.js'
 
 const router = Router()
 

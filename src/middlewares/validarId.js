@@ -1,11 +1,11 @@
-export function validarObjectId(req, res, next) {
+export const validarObjectId = (req, res, next) => {
   const { id } = req.params
-  const objectIdRegex = /^[0-9a-fA-F]{24}$/
+  const isValidHex = /^[0-9a-fA-F]{24}$/.test(id)
 
-  if (!objectIdRegex.test(id)) {
+  if (!isValidHex) {
     return res.status(400).json({
       type: 'VALIDATION_ERROR',
-      message: 'O ID fornecido não é um ObjectId válido de 24 caracteres hexadecimais.'
+      message: 'ID inválido (deve conter 24 caracteres hexadecimais).'
     })
   }
 

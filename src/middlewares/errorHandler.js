@@ -1,6 +1,6 @@
 import { ZodError } from 'zod'
 
-export function errorHandler(err, req, res, next) {
+export const errorHandler = (err, req, res, next) => {
   if (err instanceof ZodError) {
     return res.status(400).json({
       type: 'VALIDATION_ERROR',
@@ -22,6 +22,6 @@ export function errorHandler(err, req, res, next) {
   console.error(err)
   return res.status(500).json({
     type: 'INTERNAL_SERVER_ERROR',
-    message: 'Ocorreu um erro interno no servidor.'
+    message: 'Erro interno no servidor.'
   })
 }

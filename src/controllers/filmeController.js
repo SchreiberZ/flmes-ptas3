@@ -1,49 +1,49 @@
-import * as filmeService from '../services/filmeService.js'
+import * as filmeService from '../services/filmeServices.js'
 import { criarFilmeSchema, atualizarFilmeSchema } from '../schemas/filmeSchema.js'
 
-export async function listar(req, res, next) {
+export const listar = async (req, res, next) => {
   try {
-    const resultado = await filmeService.listarFilmes(req.query)
-    return res.status(200).json(resultado)
-  } catch (error) {
-    next(error)
+    const filmes = await filmeService.listarFilmes(req.query)
+    return res.status(200).json(filmes)
+  } catch (err) {
+    next(err)
   }
 }
 
-export async function buscarPorId(req, res, next) {
+export const buscarPorId = async (req, res, next) => {
   try {
     const filme = await filmeService.buscarFilmePorId(req.params.id)
     return res.status(200).json(filme)
-  } catch (error) {
-    next(error)
+  } catch (err) {
+    next(err)
   }
 }
 
-export async function criar(req, res, next) {
+export const criar = async (req, res, next) => {
   try {
-    const dadosValidados = criarFilmeSchema.parse(req.body)
-    const novoFilme = await filmeService.criarFilme(dadosValidados)
+    const payload = criarFilmeSchema.parse(req.body)
+    const novoFilme = await filmeService.criarFilme(payload)
     return res.status(201).json(novoFilme)
-  } catch (error) {
-    next(error)
+  } catch (err) {
+    next(err)
   }
 }
 
-export async function atualizar(req, res, next) {
+export const atualizar = async (req, res, next) => {
   try {
-    const dadosValidados = atualizarFilmeSchema.parse(req.body)
-    const atualizado = await filmeService.atualizarFilme(req.params.id, dadosValidados)
+    const payload = atualizarFilmeSchema.parse(req.body)
+    const atualizado = await filmeService.atualizarFilme(req.params.id, payload)
     return res.status(200).json(atualizado)
-  } catch (error) {
-    next(error)
+  } catch (err) {
+    next(err)
   }
 }
 
-export async function remover(req, res, next) {
+export const remover = async (req, res, next) => {
   try {
     await filmeService.removerFilme(req.params.id)
     return res.status(204).send()
-  } catch (error) {
-    next(error)
+  } catch (err) {
+    next(err)
   }
 }
