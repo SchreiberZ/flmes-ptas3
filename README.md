@@ -2,7 +2,7 @@
 
 API RESTful desenvolvida em Node.js, Express, Prisma ORM e MongoDB Atlas para gerenciamento de um acervo de filmes.
 
-## 🚀 Instruções de Execução
+## Instruções de Execução
 
 1. Instale as dependências:
    ```bash
