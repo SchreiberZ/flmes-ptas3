@@ -1,21 +1,42 @@
-import express from 'express'
-import cors from 'cors'
-import routes from './src/routes/index.js'
-import { errorHandler } from './src/middlewares/errorHandler.js'
+const API_URL = 'http://localhost:3000/api/v1/filmes'
 
-const app = express()
+export const api = {
+  listar: async (termo = '') => {
+    const url = termo ? `${API_URL}?q=${encodeURIComponent(termo)}` : API_URL
+    const res = await fetch(url)
+    if (!res.ok) throw new Error('Falha ao carregar a lista de filmes.')
+    const json = await res.json()
+    // Desembrulha o envelope { data: [...] } da API
+    return json.data || json
+  },
 
-app.use(cors())
-app.use(express.json())
-app.use(routes)
+  criar: async (filme) => {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(filme)
+    })
+    if (!res.ok) throw new Error('Falha ao cadastrar o filme.')
+    const json = await res.json()
+    return json.data || json
+  },
 
-app.use((req, res) => {
-  res.status(404).json({
-    type: 'NOT_FOUND',
-    message: 'Rota não encontrada.'
-  })
-})
+  atualizar: async (id, filme) => {
+    const res = await fetch(`${API_URL}/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(filme)
+    })
+    if (!res.ok) throw new Error('Falha ao atualizar o filme.')
+    const json = await res.json()
+    return json.data || json
+  },
 
-app.use(errorHandler)
-
-export default app
+  excluir: async (id) => {
+    const res = await fetch(`${API_URL}/${id}`, {
+      method: 'DELETE'
+    })
+    if (!res.ok) throw new Error('Falha ao excluir o filme.')
+    return res.json()
+  }
+}
